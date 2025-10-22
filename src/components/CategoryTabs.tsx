@@ -33,12 +33,12 @@ export function CategoryTabs({ categories, activeCategory, onCategoryChange }: C
       transition={{ duration: 0.3 }}
     >
       <Tabs value={activeCategory} onValueChange={onCategoryChange} className="w-full">
-        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 bg-muted">
+        <TabsList className="grid w-full grid-cols-2 bg-muted/70 md:grid-cols-4">
           {categories.map((category) => (
             <TabsTrigger
               key={category}
               value={category}
-              className="data-[state=active]:bg-qahwa-brown data-[state=active]:text-qahwa-beige"
+              className="text-sm font-medium text-muted-foreground transition-colors data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-sm"
             >
               {getCategoryDisplayName(category)}
             </TabsTrigger>

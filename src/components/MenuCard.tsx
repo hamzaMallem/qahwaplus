@@ -30,32 +30,36 @@ export function MenuCard({ item }: MenuCardProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300">
-        <div className="relative h-48 w-full">
+      <Card className="group overflow-hidden gap-0 border border-border/60 bg-card/95 p-0 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated">
+        <div className="relative h-48 w-full overflow-hidden">
           <Image
             src={item.image}
             alt={language === 'ar' ? item.name_ar : item.name_en}
             fill
-            className="object-cover"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
-          <div className="absolute top-2 right-2">
-            <Badge 
-              variant="secondary" 
-              className="bg-qahwa-brown text-qahwa-beige"
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/5 via-black/0 to-black/30" />
+          <div className={`absolute top-4 ${isRTL ? 'left-4' : 'right-4'}`}>
+            <Badge
+              variant="secondary"
+              className="rounded-full border border-border/60 bg-background/90 text-foreground shadow-sm backdrop-blur-sm"
             >
               {item.price} JD
             </Badge>
           </div>
         </div>
         
-        <CardContent className="p-4">
-          <div className="space-y-2">
-            <h3 className="font-semibold text-lg">
+        <CardContent className="space-y-3 bg-background/90 p-5 text-foreground">
+          <div className="space-y-3">
+            <h3 className="text-lg font-semibold">
               {language === 'ar' ? item.name_ar : item.name_en}
             </h3>
             
-            <Badge variant="outline" className="text-xs">
+            <Badge
+              variant="outline"
+              className="w-fit rounded-full border-border/70 px-3 py-1 text-xs text-muted-foreground"
+            >
               {language === 'ar' ? 
                 (item.category === 'Signatures' ? 'التوقيعات' :
                  item.category === 'Cold Drinks' ? 'مشروبات باردة' :
@@ -66,14 +70,14 @@ export function MenuCard({ item }: MenuCardProps) {
             </Badge>
             
             <div className="flex items-center justify-between pt-2">
-              <span className="text-lg font-bold text-qahwa-brown">
+              <span className="text-lg font-semibold text-primary">
                 {item.price} JD
               </span>
               
               <Button
                 onClick={handleAddToCart}
                 size="sm"
-                className="bg-qahwa-green hover:bg-qahwa-green/90 text-white"
+                className="rounded-full bg-[#8B4513] px-4 text-white shadow-sm hover:bg-[#654321] dark:bg-[#D2691E] dark:hover:bg-[#A0522D]"
               >
                 <Plus className="h-4 w-4 mr-1" />
                 {language === 'ar' ? 'أضف' : 'Add'}

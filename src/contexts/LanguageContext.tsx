@@ -8,6 +8,7 @@ type Language = 'en' | 'ar';
 interface LanguageContextType {
   language: Language;
   setLanguage: (language: Language) => void;
+  toggleLanguage: () => void;
   isRTL: boolean;
   t: (key: string) => string;
 }
@@ -147,9 +148,14 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     return translations[language][key as keyof typeof translations.en] || key;
   };
 
+  const toggleLanguage = () => {
+    setLanguage(language === 'en' ? 'ar' : 'en');
+  };
+
   const value: LanguageContextType = {
     language,
     setLanguage,
+    toggleLanguage,
     isRTL,
     t,
   };

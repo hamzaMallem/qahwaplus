@@ -1,26 +1,34 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useCallback } from 'react';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
+import { CartItem as CartItemType, Cart } from '@/types/product';
+import { Product, ProductVariant } from '@/types/product';
 
-export interface CartItem {
-  id: number;
-  name_en: string;
-  name_ar: string;
-  price: number;
-  category: string;
-  image: string;
-  quantity: number;
+interface AddToCartParams {
+  product: Product;
+  variant?: ProductVariant;
+  quantity?: number;
+  customizations?: {
+    customizationId: string;
+    optionIds: string[];
+  }[];
+  specialInstructions?: string;
 }
 
 interface CartContextType {
-  items: CartItem[];
-  addItem: (item: Omit<CartItem, 'quantity'>) => void;
-  removeItem: (id: number) => void;
-  updateQuantity: (id: number, quantity: number) => void;
+  cart: Cart;
+  items: CartItemType[];
+  addToCart: (params: AddToCartParams) => void;
+  removeFromCart: (itemIndex: number) => void;
+  updateQuantity: (itemIndex: number, quantity: number) => void;
+  updateItemInstructions: (itemIndex: number, instructions: string) => void;
   clearCart: () => void;
+  applyPromoCode: (code: string) => Promise<boolean>;
+  removePromoCode: () => void;
   totalItems: number;
-  totalPrice: number;
+  subtotal: number;
+  total: number;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -33,57 +41,180 @@ export function useCart() {
   return context;
 }
 
-export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [items, setItems] = useLocalStorage<CartItem[]>('qahwa-cart', []);
+const TAX_RATE = 0.16; // 16% tax
+const DELIVERY_FEE = 2.0; // Fixed delivery fee
+const FREE_DELIVERY_THRESHOLD = 20.0; // Free delivery over $20
 
-  const addItem = (newItem: Omit<CartItem, 'quantity'>) => {
+export function CartProvider({ children }: { children: React.ReactNode }) {
+  const [items, setItems] = useLocalStorage<CartItemType[]>('qahwa-cart', []);
+  const [promoCode, setPromoCode] = useState<string | undefined>();
+  const [discount, setDiscount] = useState(0);
+
+  // Calculate cart totals with safety checks
+  const calculateCart = useCallback((): Cart => {
+    // Filter out any invalid items (from old cart data)
+    const validItems = items.filter(item =>
+      item &&
+      item.product &&
+      typeof item.product === 'object' &&
+      'basePrice' in item.product &&
+      item.quantity > 0
+    );
+
+    // If we filtered out invalid items, update the cart
+    if (validItems.length !== items.length) {
+      setItems(validItems);
+    }
+
+    const subtotal = validItems.reduce((sum, item) => {
+      let itemPrice = item.selectedVariant?.price || item.product.basePrice || 0;
+
+      // Add customization prices
+      if (item.selectedCustomizations) {
+        item.selectedCustomizations.forEach(custom => {
+          const customization = item.product.customizations?.find(
+            c => c.id === custom.customizationId
+          );
+          if (customization) {
+            custom.optionIds.forEach(optionId => {
+              const option = customization.options.find(o => o.id === optionId);
+              if (option) {
+                itemPrice += option.price;
+              }
+            });
+          }
+        });
+      }
+
+      return sum + itemPrice * item.quantity;
+    }, 0);
+
+    const tax = subtotal * TAX_RATE;
+    const deliveryFee = subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+    const total = subtotal + tax + deliveryFee - discount;
+
+    return {
+      items: validItems,
+      subtotal,
+      tax,
+      deliveryFee,
+      discount,
+      total: Math.max(0, total),
+      promoCode,
+    };
+  }, [items, discount, promoCode, setItems]);
+
+  const cart = calculateCart();
+
+  const addToCart = useCallback((params: AddToCartParams) => {
+    const { product, variant, quantity = 1, customizations, specialInstructions } = params;
+
     setItems(currentItems => {
-      const existingItem = currentItems.find(item => item.id === newItem.id);
-      
-      if (existingItem) {
-        return currentItems.map(item =>
-          item.id === newItem.id
-            ? { ...item, quantity: item.quantity + 1 }
+      // Check if identical item exists (same product, variant, and customizations)
+      const existingIndex = currentItems.findIndex(item => {
+        if (item.product.id !== product.id) return false;
+        if (item.selectedVariant?.id !== variant?.id) return false;
+
+        // Compare customizations
+        const customsMatch = JSON.stringify(item.selectedCustomizations || []) ===
+                            JSON.stringify(customizations || []);
+
+        return customsMatch;
+      });
+
+      if (existingIndex !== -1) {
+        // Update quantity of existing item
+        return currentItems.map((item, index) =>
+          index === existingIndex
+            ? { ...item, quantity: item.quantity + quantity }
             : item
         );
       }
-      
-      return [...currentItems, { ...newItem, quantity: 1 }];
+
+      // Add new item
+      const newItem: CartItemType = {
+        product,
+        quantity,
+        selectedVariant: variant,
+        selectedCustomizations: customizations,
+        specialInstructions,
+      };
+
+      return [...currentItems, newItem];
     });
-  };
+  }, [setItems]);
 
-  const removeItem = (id: number) => {
-    setItems(currentItems => currentItems.filter(item => item.id !== id));
-  };
+  const removeFromCart = useCallback((itemIndex: number) => {
+    setItems(currentItems => currentItems.filter((_, index) => index !== itemIndex));
+  }, [setItems]);
 
-  const updateQuantity = (id: number, quantity: number) => {
+  const updateQuantity = useCallback((itemIndex: number, quantity: number) => {
     if (quantity <= 0) {
-      removeItem(id);
+      removeFromCart(itemIndex);
       return;
     }
-    
+
     setItems(currentItems =>
-      currentItems.map(item =>
-        item.id === id ? { ...item, quantity } : item
+      currentItems.map((item, index) =>
+        index === itemIndex ? { ...item, quantity } : item
       )
     );
-  };
+  }, [setItems, removeFromCart]);
 
-  const clearCart = () => {
+  const updateItemInstructions = useCallback((itemIndex: number, instructions: string) => {
+    setItems(currentItems =>
+      currentItems.map((item, index) =>
+        index === itemIndex ? { ...item, specialInstructions: instructions } : item
+      )
+    );
+  }, [setItems]);
+
+  const clearCart = useCallback(() => {
     setItems([]);
-  };
+    setPromoCode(undefined);
+    setDiscount(0);
+  }, [setItems]);
 
-  const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
-  const totalPrice = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const applyPromoCode = useCallback(async (code: string): Promise<boolean> => {
+    // TODO: Implement API call to validate promo code
+    // For now, hardcoded example
+    const validCodes: Record<string, number> = {
+      'WELCOME10': 10, // $10 off
+      'QAHWA15': 15,   // $15 off
+      'FREESHIP': 0,   // Free shipping (handled separately)
+    };
+
+    const discountAmount = validCodes[code.toUpperCase()];
+
+    if (discountAmount !== undefined) {
+      setPromoCode(code.toUpperCase());
+      setDiscount(discountAmount);
+      return true;
+    }
+
+    return false;
+  }, []);
+
+  const removePromoCode = useCallback(() => {
+    setPromoCode(undefined);
+    setDiscount(0);
+  }, []);
+
+  const totalItems = cart.items.reduce((sum, item) => sum + item.quantity, 0);
 
   const value: CartContextType = {
-    items,
-    addItem,
-    removeItem,
+    cart,
+    items: cart.items,
+    addToCart,
+    removeFromCart,
     updateQuantity,
+    updateItemInstructions,
     clearCart,
+    applyPromoCode,
+    removePromoCode,
     totalItems,
-    totalPrice,
+    subtotal: cart.subtotal,
+    total: cart.total,
   };
 
   return (

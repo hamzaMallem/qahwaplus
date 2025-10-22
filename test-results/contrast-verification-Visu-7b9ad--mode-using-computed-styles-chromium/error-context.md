@@ -1,0 +1,337 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e5]:
+        - link "Qahwa+ SPECIALTY COFFEE" [ref=e6] [cursor=pointer]:
+          - /url: /
+          - img [ref=e9]
+          - generic [ref=e11]:
+            - generic [ref=e12]: Qahwa+
+            - generic [ref=e13]: SPECIALTY COFFEE
+        - navigation [ref=e14]:
+          - link "Home" [ref=e15] [cursor=pointer]:
+            - /url: /
+            - text: Home
+          - link "Menu" [ref=e16] [cursor=pointer]:
+            - /url: /menu
+            - text: Menu
+          - link "About" [ref=e17] [cursor=pointer]:
+            - /url: /about
+            - text: About
+          - link "Contact" [ref=e18] [cursor=pointer]:
+            - /url: /contact
+            - text: Contact
+        - generic [ref=e19]:
+          - button "التبديل إلى العربية" [ref=e20]:
+            - img
+          - button "Toggle theme" [active] [ref=e21]:
+            - img
+          - link "Cart with 0 items" [ref=e22] [cursor=pointer]:
+            - /url: /cart
+            - button "Cart with 0 items" [ref=e23]:
+              - img
+    - main [ref=e24]:
+      - generic [ref=e25]:
+        - img "Qahwa+ Interior" [ref=e27]
+        - generic [ref=e30]:
+          - img "Qahwa+" [ref=e32]
+          - heading "Where Coffee Meets Authenticity" [level=1] [ref=e33]
+          - paragraph [ref=e34]: Specialty Coffee • Warm Atmosphere • Unforgettable Moments
+          - generic [ref=e35]:
+            - link "Explore Menu" [ref=e36] [cursor=pointer]:
+              - /url: /menu
+              - button "Explore Menu" [ref=e37]:
+                - text: Explore Menu
+                - img
+            - link "Find Us" [ref=e38] [cursor=pointer]:
+              - /url: "#location"
+              - button "Find Us" [ref=e39]:
+                - img
+                - text: Find Us
+      - generic [ref=e47]:
+        - generic [ref=e48]:
+          - img [ref=e50]
+          - generic [ref=e52]: 2000+
+          - generic [ref=e53]: Happy Customers
+        - generic [ref=e54]:
+          - img [ref=e56]
+          - generic [ref=e58]: "5.0"
+          - generic [ref=e59]: Perfect Rating
+        - generic [ref=e60]:
+          - img [ref=e62]
+          - generic [ref=e65]: 7 AM - 12 AM
+          - generic [ref=e66]: Daily Service
+        - generic [ref=e67]:
+          - img [ref=e69]
+          - generic [ref=e71]: 100%
+          - generic [ref=e72]: Premium Quality
+      - generic [ref=e74]:
+        - generic [ref=e75]:
+          - generic [ref=e76]:
+            - img [ref=e77]
+            - generic [ref=e79]: QUICK ORDER
+          - heading "Order in Seconds" [level=2] [ref=e80]
+          - paragraph [ref=e81]: Choose your favorite drink and order with one tap
+        - generic [ref=e82]:
+          - button "Add Espresso" [ref=e84]:
+            - generic [ref=e86]:
+              - generic [ref=e87]: ☕
+              - heading "Espresso" [level=3] [ref=e88]
+              - generic [ref=e89]:
+                - generic [ref=e90]: $0.80
+                - generic [ref=e91]:
+                  - img [ref=e92]
+                  - text: 2 min
+              - generic [ref=e95]:
+                - img [ref=e96]
+                - generic [ref=e97]: Tap to add
+          - button "Add Cappuccino" [ref=e99]:
+            - generic [ref=e101]:
+              - generic [ref=e102]: ☕
+              - heading "Cappuccino" [level=3] [ref=e103]
+              - generic [ref=e104]:
+                - generic [ref=e105]: $1.20
+                - generic [ref=e106]:
+                  - img [ref=e107]
+                  - text: 3 min
+              - generic [ref=e110]:
+                - img [ref=e111]
+                - generic [ref=e112]: Tap to add
+          - button "Add Iced Latte" [ref=e114]:
+            - generic [ref=e116]:
+              - generic [ref=e117]: 🧊
+              - heading "Iced Latte" [level=3] [ref=e118]
+              - generic [ref=e119]:
+                - generic [ref=e120]: $1.50
+                - generic [ref=e121]:
+                  - img [ref=e122]
+                  - text: 4 min
+              - generic [ref=e125]:
+                - img [ref=e126]
+                - generic [ref=e127]: Tap to add
+          - button "Add Turkish Coffee" [ref=e129]:
+            - generic [ref=e131]:
+              - generic [ref=e132]: ☕
+              - heading "Turkish Coffee" [level=3] [ref=e133]
+              - generic [ref=e134]:
+                - generic [ref=e135]: $1.00
+                - generic [ref=e136]:
+                  - img [ref=e137]
+                  - text: 5 min
+              - generic [ref=e140]:
+                - img [ref=e141]
+                - generic [ref=e142]: Tap to add
+      - generic [ref=e144]:
+        - generic [ref=e145]:
+          - generic [ref=e146]:
+            - img [ref=e147]
+            - generic [ref=e150]: TRENDING NOW
+          - heading "Featured Menu" [level=2] [ref=e151]
+          - paragraph [ref=e152]: Discover our most loved beverages crafted with passion
+        - generic [ref=e153]:
+          - generic [ref=e156]:
+            - generic [ref=e157]:
+              - img "Iced Turkish Coffee" [ref=e159]
+              - generic [ref=e160]: Bestseller
+              - button "Add Iced Turkish Coffee to cart" [ref=e161]:
+                - img [ref=e162]
+            - generic [ref=e163]:
+              - generic [ref=e164]:
+                - heading "Iced Turkish Coffee" [level=3] [ref=e165]
+                - generic [ref=e166]:
+                  - generic [ref=e167]:
+                    - img [ref=e168]
+                    - generic [ref=e170]: "4.9"
+                  - generic [ref=e171]:
+                    - img [ref=e172]
+                    - generic [ref=e174]: 234 orders
+              - generic [ref=e175]:
+                - generic [ref=e177]: $1.50
+                - button "Add to Cart" [ref=e178]
+          - generic [ref=e181]:
+            - generic [ref=e182]:
+              - img "Lotus Latte" [ref=e184]
+              - generic [ref=e185]: Trending
+              - button "Add Lotus Latte to cart" [ref=e186]:
+                - img [ref=e187]
+            - generic [ref=e188]:
+              - generic [ref=e189]:
+                - heading "Lotus Latte" [level=3] [ref=e190]
+                - generic [ref=e191]:
+                  - generic [ref=e192]:
+                    - img [ref=e193]
+                    - generic [ref=e195]: "4.8"
+                  - generic [ref=e196]:
+                    - img [ref=e197]
+                    - generic [ref=e199]: 189 orders
+              - generic [ref=e200]:
+                - generic [ref=e202]: $2.00
+                - button "Add to Cart" [ref=e203]
+          - generic [ref=e206]:
+            - generic [ref=e207]:
+              - img "Shakemisu" [ref=e209]
+              - generic [ref=e210]: New
+              - button "Add Shakemisu to cart" [ref=e211]:
+                - img [ref=e212]
+            - generic [ref=e213]:
+              - generic [ref=e214]:
+                - heading "Shakemisu" [level=3] [ref=e215]
+                - generic [ref=e216]:
+                  - generic [ref=e217]:
+                    - img [ref=e218]
+                    - generic [ref=e220]: "4.7"
+                  - generic [ref=e221]:
+                    - img [ref=e222]
+                    - generic [ref=e224]: 156 orders
+              - generic [ref=e225]:
+                - generic [ref=e227]: $2.50
+                - button "Add to Cart" [ref=e228]
+        - link "View Full Menu" [ref=e230] [cursor=pointer]:
+          - /url: /menu
+          - button "View Full Menu" [ref=e231]
+      - generic [ref=e233]:
+        - generic [ref=e234]:
+          - generic [ref=e235]:
+            - img [ref=e236]
+            - generic [ref=e239]: "@qahwa.plus"
+          - heading "Follow Our Journey" [level=2] [ref=e240]
+          - paragraph [ref=e241]: Discover our latest creations and cozy vibes on Instagram
+        - generic [ref=e242]:
+          - link "Qahwa+ Gallery 1" [ref=e243] [cursor=pointer]:
+            - /url: https://www.instagram.com/qahwa.plus/
+            - img "Qahwa+ Gallery 1" [ref=e244]
+            - img [ref=e246]
+          - link "Qahwa+ Gallery 2" [ref=e249] [cursor=pointer]:
+            - /url: https://www.instagram.com/qahwa.plus/
+            - img "Qahwa+ Gallery 2" [ref=e250]
+            - img [ref=e252]
+          - link "Qahwa+ Gallery 3" [ref=e255] [cursor=pointer]:
+            - /url: https://www.instagram.com/qahwa.plus/
+            - img "Qahwa+ Gallery 3" [ref=e256]
+            - img [ref=e258]
+          - link "Qahwa+ Gallery 4" [ref=e261] [cursor=pointer]:
+            - /url: https://www.instagram.com/qahwa.plus/
+            - img "Qahwa+ Gallery 4" [ref=e262]
+            - img [ref=e264]
+          - link "Qahwa+ Gallery 5" [ref=e267] [cursor=pointer]:
+            - /url: https://www.instagram.com/qahwa.plus/
+            - img "Qahwa+ Gallery 5" [ref=e268]
+            - img [ref=e270]
+          - link "Qahwa+ Gallery 6" [ref=e273] [cursor=pointer]:
+            - /url: https://www.instagram.com/qahwa.plus/
+            - img "Qahwa+ Gallery 6" [ref=e274]
+            - img [ref=e276]
+        - link "View More on Instagram" [ref=e280] [cursor=pointer]:
+          - /url: https://www.instagram.com/qahwa.plus/
+          - text: View More on Instagram
+          - img [ref=e281]
+      - generic [ref=e285]:
+        - generic [ref=e286]:
+          - generic [ref=e287]:
+            - heading "Come Visit Us" [level=2] [ref=e288]
+            - paragraph [ref=e289]: Enjoy your favorite coffee in our warm and cozy atmosphere
+          - generic [ref=e290]:
+            - generic [ref=e291]:
+              - img [ref=e293]
+              - generic [ref=e296]:
+                - heading "Location" [level=3] [ref=e297]
+                - paragraph [ref=e298]: Amman, Jordan
+            - generic [ref=e299]:
+              - img [ref=e301]
+              - generic [ref=e304]:
+                - heading "Opening Hours" [level=3] [ref=e305]
+                - paragraph [ref=e306]: "Daily: 7 AM - 12 AM"
+            - generic [ref=e307]:
+              - img [ref=e309]
+              - generic [ref=e311]:
+                - heading "Contact Us" [level=3] [ref=e312]
+                - link "+962 7 1234 5678" [ref=e313] [cursor=pointer]:
+                  - /url: tel:+962712345678
+          - link "Get Directions" [ref=e314] [cursor=pointer]:
+            - /url: https://maps.google.com/?q=Qahwa%2B%2C+Amman%2C+Jordan
+            - img
+            - text: Get Directions
+        - img "Qahwa+ at Night" [ref=e317]
+      - generic [ref=e321]:
+        - generic [ref=e322]:
+          - generic [ref=e323]:
+            - img [ref=e324]
+            - generic [ref=e326]: CUSTOMER REVIEWS
+          - heading "What Our Customers Say" [level=2] [ref=e327]
+          - paragraph [ref=e328]: We are proud to serve our community of coffee lovers
+        - generic [ref=e329]:
+          - generic [ref=e334]:
+            - img [ref=e335]
+            - generic [ref=e338]:
+              - img [ref=e339]
+              - img [ref=e341]
+              - img [ref=e343]
+              - img [ref=e345]
+              - img [ref=e347]
+            - paragraph [ref=e349]: "\"The best Turkish coffee in Amman! The atmosphere is cozy and the staff is incredibly friendly. I come here every morning for my coffee fix.\""
+            - generic [ref=e350]:
+              - heading "Sarah Ahmad" [level=4] [ref=e351]
+              - paragraph [ref=e352]: Coffee Enthusiast
+          - generic [ref=e353]:
+            - button "Previous testimonial" [ref=e354]:
+              - img
+            - generic [ref=e355]:
+              - button "Go to testimonial 1" [ref=e356]
+              - button "Go to testimonial 2" [ref=e357]
+              - button "Go to testimonial 3" [ref=e358]
+              - button "Go to testimonial 4" [ref=e359]
+            - button "Next testimonial" [ref=e360]:
+              - img
+    - contentinfo [ref=e361]:
+      - generic [ref=e362]:
+        - generic [ref=e363]:
+          - generic [ref=e364]:
+            - generic [ref=e365]:
+              - img [ref=e366]
+              - generic [ref=e368]: Qahwa+
+            - paragraph [ref=e369]: We serve the finest coffee and beverages with exceptional quality and unforgettable taste.
+          - generic [ref=e370]:
+            - heading "Quick Links" [level=3] [ref=e371]
+            - generic [ref=e372]:
+              - link "Home" [ref=e373] [cursor=pointer]:
+                - /url: /
+              - link "Menu" [ref=e374] [cursor=pointer]:
+                - /url: /menu
+              - link "About" [ref=e375] [cursor=pointer]:
+                - /url: /about
+              - link "Contact" [ref=e376] [cursor=pointer]:
+                - /url: /contact
+          - generic [ref=e377]:
+            - heading "Contact Us" [level=3] [ref=e378]
+            - generic [ref=e379]:
+              - link "info@qahwaplus.com" [ref=e380] [cursor=pointer]:
+                - /url: mailto:info@qahwaplus.com
+                - img [ref=e381]
+                - generic [ref=e384]: info@qahwaplus.com
+              - link "+962 7 1234 5678" [ref=e385] [cursor=pointer]:
+                - /url: tel:+962712345678
+                - img [ref=e386]
+                - generic [ref=e388]: +962 7 1234 5678
+              - link "Amman, Jordan" [ref=e389] [cursor=pointer]:
+                - /url: "#"
+                - img [ref=e390]
+                - generic [ref=e393]: Amman, Jordan
+            - generic [ref=e394]:
+              - heading "Follow Us" [level=4] [ref=e395]
+              - generic [ref=e396]:
+                - link [ref=e397] [cursor=pointer]:
+                  - /url: https://www.instagram.com/qahwa.plus/
+                  - img [ref=e398]
+                - link [ref=e401] [cursor=pointer]:
+                  - /url: "#"
+                  - img [ref=e402]
+        - paragraph [ref=e405]: © 2024 Qahwa+. All rights reserved.
+  - region "Notifications (F8)":
+    - list
+  - alert [ref=e406]
+  - button "Open Next.js Dev Tools" [ref=e412] [cursor=pointer]:
+    - img [ref=e413]
+```

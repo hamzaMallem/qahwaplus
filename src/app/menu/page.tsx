@@ -65,8 +65,8 @@ export default function MenuPage() {
             className="text-center mb-8"
           >
             <div className="flex items-center justify-center mb-4">
-              <Coffee className="w-8 h-8 text-qahwa-brown mr-3" />
-              <h1 className="text-3xl md:text-4xl font-bold text-qahwa-brown">
+              <Coffee className="w-8 h-8 mr-3 text-primary" />
+              <h1 className="text-3xl md:text-4xl font-bold text-foreground">
                 {t('menu')}
               </h1>
             </div>
@@ -149,7 +149,7 @@ export default function MenuPage() {
             animate={{ scale: 1 }}
             transition={{ duration: 0.3, delay: 0.5 }}
             onClick={() => setIsCartOpen(true)}
-            className="fixed bottom-6 right-6 bg-qahwa-brown text-white p-4 rounded-full shadow-lg hover:bg-qahwa-brown/90 transition-colors z-40"
+            className="fixed bottom-6 right-6 z-40 rounded-full bg-primary p-4 text-primary-foreground shadow-lg transition-colors hover:bg-primary/90"
           >
             <div className="relative">
               <Coffee className="w-6 h-6" />
