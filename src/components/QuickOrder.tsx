@@ -168,7 +168,7 @@ export function QuickOrder() {
 
                     {/* Quick Add Indicator */}
                     <div
-                      className="inline-flex w-full items-center justify-center gap-1 rounded-full bg-brand-rust text-white py-2 text-xs font-semibold transition-colors duration-300 group-hover:bg-brand-terracotta shadow-md"
+                      className="inline-flex w-full items-center justify-center gap-1 rounded-full bg-brand-rust text-brand-charcoal py-2 text-xs font-semibold transition-colors duration-300 group-hover:bg-brand-terracotta shadow-md"
                       aria-hidden="true"
                     >
                       <Plus className="w-4 h-4" />

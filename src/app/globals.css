@@ -94,16 +94,21 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', 'Cairo', 'Tajawal', sans-serif;
+    font-family: var(--font-tajawal), 'Tajawal', sans-serif;
     background-image:
       radial-gradient(circle at 0% 0%, rgba(232, 220, 200, 0.55), transparent 55%),
       radial-gradient(circle at 100% 100%, rgba(213, 166, 118, 0.35), transparent 60%),
       linear-gradient(180deg, rgba(255, 248, 240, 0.9), rgba(246, 240, 228, 1));
   }
-  
-  /* RTL support */
+
+  /* RTL support - Tajawal as primary for Arabic */
   [dir="rtl"] {
-    font-family: 'Cairo', 'Tajawal', 'Inter', sans-serif;
+    font-family: var(--font-tajawal), 'Tajawal', var(--font-cairo), 'Cairo', sans-serif;
+  }
+
+  /* Arabic content styling */
+  .rtl, [lang="ar"] {
+    font-family: var(--font-tajawal), 'Tajawal', var(--font-cairo), 'Cairo', sans-serif;
   }
   
   /* Custom scrollbar */

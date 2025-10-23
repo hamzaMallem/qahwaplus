@@ -77,7 +77,7 @@ export function MenuCard({ item }: MenuCardProps) {
               <Button
                 onClick={handleAddToCart}
                 size="sm"
-                className="rounded-full bg-[#8B4513] px-4 text-white shadow-sm hover:bg-[#654321] dark:bg-[#D2691E] dark:hover:bg-[#A0522D]"
+                className="rounded-full !bg-brand-rust !text-white px-4 shadow-sm hover:!bg-brand-espresso dark:!bg-brand-caramel dark:hover:!bg-brand-rust"
               >
                 <Plus className="h-4 w-4 mr-1" />
                 {language === 'ar' ? 'أضف' : 'Add'}

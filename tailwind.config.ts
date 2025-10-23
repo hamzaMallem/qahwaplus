@@ -91,8 +91,10 @@ const config: Config = {
         "qahwa-orange": "#D4642A",
       },
       fontFamily: {
-        arabic: ["Cairo", "Tajawal", "sans-serif"],
-        english: ["Inter", "sans-serif"],
+        arabic: ["var(--font-tajawal)", "Tajawal", "var(--font-cairo)", "Cairo", "sans-serif"],
+        english: ["var(--font-inter)", "Inter", "sans-serif"],
+        tajawal: ["var(--font-tajawal)", "Tajawal", "sans-serif"],
+        cairo: ["var(--font-cairo)", "Cairo", "sans-serif"],
       },
       borderRadius: {
         xl: "calc(var(--radius) + 4px)",
