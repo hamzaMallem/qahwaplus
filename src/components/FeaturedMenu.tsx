@@ -195,7 +195,7 @@ export function FeaturedMenu() {
                       </div>
                       <Button
                         onClick={() => handleAddToCart(item)}
-                        className="bg-brand-rust hover:bg-brand-terracotta text-white rounded-full px-6 font-semibold shadow-md"
+                        className="bg-brand-rust hover:bg-brand-terracotta !text-black rounded-full px-6 font-semibold shadow-md"
                       >
                         {language === 'ar' ? 'أضف للسلة' : 'Add to Cart'}
                       </Button>
@@ -213,7 +213,7 @@ export function FeaturedMenu() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.5 }}
-          className="text-center mt-12"
+          className="text-center mt-12 "
         >
           <Link href="/menu">
             <Button
